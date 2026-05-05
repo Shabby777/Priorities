@@ -1,6 +1,7 @@
 export interface Card {
   id: string;
   title: string;
+  description: string;
   notes: string;
   createdAt: number;
 }

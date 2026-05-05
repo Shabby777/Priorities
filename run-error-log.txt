@@ -1,4 +1,8 @@
-[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+## Error Type
+Console Error
+
+## Error Message
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -29,7 +33,23 @@ https://react.dev/link/hydration-mismatch
                           <body
                             className="min-h-full"
 -                           inmaintabuse="1"
--                           data-new-gr-c-s-check-loaded="14.1288.0"
+-                           data-new-gr-c-s-check-loaded="14.1289.0"
 -                           data-gr-ext-installed=""
                           >
                   ...
+
+
+
+    at body (<anonymous>:null:null)
+    at RootLayout (src\app\layout.tsx:27:7)
+
+## Code Frame
+  25 |   return (
+  26 |     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+> 27 |       <body className="min-h-full">{children}</body>
+     |       ^
+  28 |     </html>
+  29 |   );
+  30 | }
+
+Next.js version: 16.2.4 (Webpack)

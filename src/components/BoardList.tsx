@@ -12,8 +12,8 @@ interface BoardListProps {
   list: List;
   onUpdateListTitle: (listId: string, title: string) => void;
   onDeleteList: (listId: string) => void;
-  onAddCard: (listId: string, title: string) => void;
-  onUpdateCard: (listId: string, cardId: string, title: string, notes: string) => void;
+  onAddCard: (listId: string, title: string, description: string) => void;
+  onUpdateCard: (listId: string, cardId: string, title: string, description: string, notes: string) => void;
   onDeleteCard: (listId: string, cardId: string) => void;
   onReorderCards: (listId: string, cards: Card[]) => void;
 }

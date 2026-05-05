@@ -81,7 +81,7 @@ export default function Home() {
     setBoards(boards.map((b) => (b.id === boardId ? { ...b, lists } : b)));
   };
 
-  const handleAddCard = (boardId: string, listId: string, title: string) => {
+  const handleAddCard = (boardId: string, listId: string, title: string, description: string) => {
     setBoards(
       boards.map((b) =>
         b.id === boardId
@@ -89,7 +89,7 @@ export default function Home() {
               ...b,
               lists: b.lists.map((l) =>
                 l.id === listId
-                  ? { ...l, cards: [...l.cards, { id: crypto.randomUUID(), title, notes: "", createdAt: Date.now() }] }
+                  ? { ...l, cards: [...l.cards, { id: crypto.randomUUID(), title, description, notes: "", createdAt: Date.now() }] }
                   : l
               ),
             }
@@ -98,7 +98,7 @@ export default function Home() {
     );
   };
 
-  const handleUpdateCard = (boardId: string, listId: string, cardId: string, title: string, notes: string) => {
+  const handleUpdateCard = (boardId: string, listId: string, cardId: string, title: string, description: string, notes: string) => {
     setBoards(
       boards.map((b) =>
         b.id === boardId
@@ -108,7 +108,7 @@ export default function Home() {
                 l.id === listId
                   ? {
                       ...l,
-                      cards: l.cards.map((c) => (c.id === cardId ? { ...c, title, notes } : c)),
+                      cards: l.cards.map((c) => (c.id === cardId ? { ...c, title, description, notes } : c)),
                     }
                   : l
               ),

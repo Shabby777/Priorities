@@ -5,18 +5,20 @@ import { useState } from "react";
 
 interface AddCardProps {
   listId: string;
-  onAdd: (listId: string, title: string) => void;
+  onAdd: (listId: string, title: string, description: string) => void;
 }
 
 export function AddCard({ listId, onAdd }: AddCardProps) {
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (title.trim()) {
-      onAdd(listId, title.trim());
+      onAdd(listId, title.trim(), description.trim());
       setTitle("");
+      setDescription("");
     }
   };
 
@@ -42,6 +44,13 @@ export function AddCard({ listId, onAdd }: AddCardProps) {
         className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-none placeholder-gray-400"
         autoFocus
       />
+      <textarea
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        placeholder="Add a description (to-dos, details, etc.)..."
+        rows={3}
+        className="w-full px-3 py-2 mt-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-none placeholder-gray-400"
+      />
       <div className="flex items-center gap-1.5 mt-2">
         <button
           type="submit"
@@ -55,6 +64,7 @@ export function AddCard({ listId, onAdd }: AddCardProps) {
           onClick={() => {
             setAdding(false);
             setTitle("");
+            setDescription("");
           }}
           className="p-1.5 text-gray-500 hover:bg-gray-200 rounded transition-colors"
         >

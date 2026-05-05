@@ -12,8 +12,8 @@ interface BoardViewProps {
   onDeleteList: (boardId: string, listId: string) => void;
   onUpdateListTitle: (boardId: string, listId: string, title: string) => void;
   onReorderLists: (boardId: string, lists: List[]) => void;
-  onAddCard: (boardId: string, listId: string, title: string) => void;
-  onUpdateCard: (boardId: string, listId: string, cardId: string, title: string, notes: string) => void;
+  onAddCard: (boardId: string, listId: string, title: string, description: string) => void;
+  onUpdateCard: (boardId: string, listId: string, cardId: string, title: string, description: string, notes: string) => void;
   onDeleteCard: (boardId: string, listId: string, cardId: string) => void;
   onReorderCards: (boardId: string, listId: string, cards: Card[]) => void;
 }
@@ -54,8 +54,8 @@ export function BoardView({
                 list={list}
                 onUpdateListTitle={(listId, title) => onUpdateListTitle(board.id, listId, title)}
                 onDeleteList={(listId) => onDeleteList(board.id, listId)}
-                onAddCard={(listId, title) => onAddCard(board.id, listId, title)}
-                onUpdateCard={(listId, cardId, title, notes) => onUpdateCard(board.id, listId, cardId, title, notes)}
+                onAddCard={(listId, title, description) => onAddCard(board.id, listId, title, description)}
+                onUpdateCard={(listId, cardId, title, description, notes) => onUpdateCard(board.id, listId, cardId, title, description, notes)}
                 onDeleteCard={(listId, cardId) => onDeleteCard(board.id, listId, cardId)}
                 onReorderCards={(listId, cards) => onReorderCards(board.id, listId, cards)}
               />

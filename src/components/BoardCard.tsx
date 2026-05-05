@@ -8,7 +8,7 @@ import { useState } from "react";
 
 interface BoardCardProps {
   card: Card;
-  onUpdate: (listId: string, cardId: string, title: string, notes: string) => void;
+  onUpdate: (listId: string, cardId: string, title: string, description: string, notes: string) => void;
   onDelete: (listId: string, cardId: string) => void;
   listId: string;
 }
@@ -26,17 +26,19 @@ export function BoardCard({ card, onUpdate, onDelete, listId }: BoardCardProps) 
 
   const [editing, setEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(card.title);
+  const [editDescription, setEditDescription] = useState(card.description);
   const [editNotes, setEditNotes] = useState(card.notes);
 
   const handleSave = () => {
     if (editTitle.trim()) {
-      onUpdate(listId, card.id, editTitle.trim(), editNotes.trim());
+      onUpdate(listId, card.id, editTitle.trim(), editDescription.trim(), editNotes.trim());
       setEditing(false);
     }
   };
 
   const handleCancel = () => {
     setEditTitle(card.title);
+    setEditDescription(card.description);
     setEditNotes(card.notes);
     setEditing(false);
   };
@@ -56,6 +58,13 @@ export function BoardCard({ card, onUpdate, onDelete, listId }: BoardCardProps) 
               onChange={(e) => setEditTitle(e.target.value)}
               className="w-full text-sm font-medium text-gray-900 bg-gray-50 rounded px-2 py-1 outline-none focus:ring-2 focus:ring-blue-200"
               autoFocus
+            />
+            <textarea
+              value={editDescription}
+              onChange={(e) => setEditDescription(e.target.value)}
+              placeholder="Add description (to-dos, details, etc.)..."
+              rows={3}
+              className="w-full text-sm text-gray-700 bg-gray-50 rounded px-2 py-1 outline-none focus:ring-2 focus:ring-blue-200 resize-none placeholder-gray-400"
             />
             <textarea
               value={editNotes}
@@ -90,6 +99,9 @@ export function BoardCard({ card, onUpdate, onDelete, listId }: BoardCardProps) 
               className="cursor-grab"
             >
               <h4 className="text-sm font-medium text-gray-900 leading-snug">{card.title}</h4>
+              {card.description && (
+                <p className="text-xs text-gray-600 mt-1 whitespace-pre-wrap line-clamp-3">{card.description}</p>
+              )}
               {card.notes && (
                 <p className="text-xs text-gray-400 mt-1 line-clamp-2">{card.notes}</p>
               )}
