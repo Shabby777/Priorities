@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Priorities
+
+A clean, minimal web app for sorting and managing what matters most in your life. Drag to reorder, edit inline, and persist everything locally.
+
+![Priorities Screenshot](https://via.placeholder.com/800x400?text=Priorities+App)
+
+## Features
+
+- **Add priorities** with optional notes
+- **Drag-and-drop** reordering with numbered ranking
+- **Inline editing** with save and cancel
+- **Delete** priorities with one click
+- **Persistent storage** -- your data stays in your browser via localStorage
+- **Clean, minimal UI** with smooth animations
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 18+ installed
+- npm, pnpm, yarn, or bun (npm is used by default)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/Priorities.git
+   cd Priorities
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+### Building for Production
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to Use
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Add a priority:** Click the "Add a new priority..." input, type a title, optionally add notes, and click **Add**.
+2. **Reorder:** Drag the grip handle (⋮⋮) on any priority card to rearrange your list.
+3. **Edit:** Hover over a priority and click the pencil icon to modify the title or notes.
+4. **Delete:** Hover over a priority and click the trash icon to remove it.
+5. **Persist:** Everything is saved automatically to your browser's localStorage.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- [Next.js 16](https://nextjs.org/) -- React framework with App Router
+- [TypeScript](https://www.typescriptlang.org/) -- Type-safe JavaScript
+- [Tailwind CSS](https://tailwindcss.com/) -- Utility-first CSS framework
+- [dnd-kit](https://dndkit.com/) -- Accessible drag-and-drop library
+- [lucide-react](https://lucide.dev/) -- Beautiful icon library
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+Priorities/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx        # Root layout and metadata
+│   │   ├── page.tsx          # Main page with priority state
+│   │   └── globals.css       # Global styles and animations
+│   ├── components/
+│   │   ├── AddPriority.tsx   # Form to add new priorities
+│   │   ├── PriorityItem.tsx  # Draggable priority card
+│   │   └── PriorityList.tsx  # Drag-and-drop list container
+│   ├── hooks/
+│   │   └── useLocalStorage.ts # localStorage persistence hook
+│   └── types/
+│       └── priority.ts       # TypeScript type definitions
+├── public/                   # Static assets
+├── package.json
+└── tsconfig.json
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT -- feel free to use, modify, and share.
